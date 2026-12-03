@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MServer Player – Kesintisiz HD / 4K Yayın</title>
+<meta name="description" content="MServer IPTV: 4K/FHD canlı TV, film ve dizi arşivi. Android, Fire TV, LG, Samsung, Windows uygulamaları. WhatsApp destek.">
+<link rel="icon" href="img/mserver-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07090f;--card:#111827;--line:#1f2937;--gold:#E5B84B;--blue:#18C4FF;--txt:#e5e7eb;--mut:#9ca3af}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Poppins,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:auto;padding:0 16px}
+header{position:sticky;top:0;z-index:9;background:rgba(7,9,15,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+nav img{height:42px}
+nav ul{display:flex;gap:26px;list-style:none;font-weight:600;font-size:15px}
+nav ul a:hover{color:var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:40px;font-weight:600;transition:.2s}
+.gold{background:linear-gradient(135deg,#f5d37a,var(--gold));color:#111}
+.gold:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(229,184,75,.35)}
+.ghost{border:2px solid var(--blue);color:var(--blue)}
+.ghost:hover{background:var(--blue);color:#000}
+.wa{background:#25D366;color:#fff}
+.hero{position:relative;min-height:88vh;display:flex;align-items:center;overflow:hidden;
+ background:linear-gradient(90deg,rgba(7,9,15,.97) 35%,rgba(7,9,15,.55)),url(img/hero-bg.jpg) center/cover}
+.hero h1{font-size:clamp(34px,5.5vw,62px);line-height:1.1;font-weight:800;max-width:680px}
+.hero h1 span{color:var(--gold)}.hero h1 b{color:var(--blue)}
+.hero p{color:var(--mut);font-size:18px;max-width:560px;margin:20px 0 32px}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+.stats{display:flex;gap:40px;margin-top:48px;flex-wrap:wrap}
+.stats div strong{display:block;font-size:30px;color:var(--gold)}
+.stats div{color:var(--mut);font-size:14px}
+section{padding:90px 0}
+.title{text-align:center;margin-bottom:50px}
+.title small{color:var(--gold);font-weight:600;letter-spacing:3px}
+.title h2{font-size:clamp(28px,4vw,40px);font-weight:800}
+.grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;transition:.25s}
+.card:hover{border-color:var(--gold);transform:translateY(-4px)}
+.ico{font-size:34px;margin-bottom:10px}
+.card h3{margin-bottom:6px}.card p{color:var(--mut);font-size:15px}
+.content{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.pic{position:relative;border-radius:18px;overflow:hidden;height:320px}
+.pic img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.pic:hover img{transform:scale(1.07)}
+.pic div{position:absolute;inset:auto 0 0 0;padding:22px;background:linear-gradient(transparent,#000)}
+.pic h3{font-size:22px}.pic span{color:var(--gold);font-size:14px}
+.alt{background:#0b0f19}
+.price{text-align:center;position:relative}
+.price .p{font-size:30px;font-weight:800;color:var(--gold);margin:12px 0;line-height:1.2}.price .p small{display:block;font-size:15px;color:var(--blue);letter-spacing:1px}
+.price ul{list-style:none;color:var(--mut);margin:16px 0 24px;font-size:15px}
+.price ul li{padding:5px 0;border-bottom:1px dashed var(--line)}
+.price.best{border:2px solid var(--gold);transform:scale(1.04)}
+.badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--gold);color:#000;font-size:12px;font-weight:800;padding:4px 14px;border-radius:20px}
+.app{display:flex;flex-direction:column;align-items:center;text-align:center}
+.app img{width:96px;height:96px;border-radius:22px;margin-bottom:14px;object-fit:cover;background:#000}
+.app .code{background:#000;border:1px dashed var(--gold);border-radius:10px;padding:8px 14px;margin:12px 0;font-size:14px}
+.app .code b{color:var(--gold);font-size:20px;letter-spacing:2px}
+.app .btn{margin-top:auto;width:100%;justify-content:center}
+.dev{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.dev span{background:var(--card);border:1px solid var(--line);padding:12px 22px;border-radius:40px;font-weight:600}
+.steps{counter-reset:s}
+.steps .card{position:relative;padding-top:50px}
+.steps .card:before{counter-increment:s;content:counter(s);position:absolute;top:-22px;left:28px;width:48px;height:48px;border-radius:50%;background:var(--gold);color:#000;font-weight:800;font-size:22px;display:grid;place-items:center}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:600}details p{color:var(--mut);margin-top:10px}
+.contact{background:linear-gradient(135deg,#0b1220,#1a1405);border-radius:24px;padding:50px;text-align:center;border:1px solid var(--line)}
+.contact img{width:110px;border-radius:24px;margin-bottom:16px}
+footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:var(--mut);font-size:14px}
+.float{position:fixed;right:20px;bottom:20px;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.5);z-index:20;animation:p 2s infinite}
+@keyframes p{50%{box-shadow:0 0 0 14px rgba(37,211,102,0)}0%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}}
+@media(max-width:820px){nav ul{display:none}.price.best{transform:none}.contact{padding:30px 18px}}
+.lang{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:20px;padding:8px 10px;font:600 14px Poppins,sans-serif;cursor:pointer}
+.navr{display:flex;gap:10px;align-items:center}
+.strip{overflow:hidden;border-block:1px solid var(--line);background:#0b0f19;padding:18px 0}
+.strip .t{display:flex;gap:14px;width:max-content;animation:kay 45s linear infinite}
+.strip span{white-space:nowrap;background:var(--card);border:1px solid var(--line);border-radius:30px;padding:8px 18px;font-weight:600;font-size:15px}
+@keyframes kay{to{transform:translateX(-50%)}}
+.tabs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:34px}
+.tab{background:var(--card);border:1px solid var(--line);color:var(--txt);padding:10px 22px;border-radius:30px;font:600 15px Poppins,sans-serif;cursor:pointer}
+.tab.on{background:var(--gold);color:#000;border-color:var(--gold)}
+.pane{display:none}.pane.on{display:block}
+.cmp{width:100%;border-collapse:collapse;margin-top:50px;font-size:15px;background:var(--card);border-radius:16px;overflow:hidden}
+.cmp th,.cmp td{padding:14px 12px;text-align:center;border-bottom:1px solid var(--line)}
+.cmp th{background:#000;color:var(--gold)}.cmp td:first-child{text-align:left;color:var(--mut)}
+.tblw{overflow-x:auto}
+.pay{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:40px}
+.pay span{border:1px solid var(--gold);color:var(--gold);border-radius:12px;padding:10px 18px;font-weight:600}
+.guide ol{padding-left:22px;color:var(--mut)}.guide li{margin:8px 0}.guide b{color:var(--txt)}
+.speed{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:30px 0}
+.speed div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center}
+.speed strong{display:block;font-size:30px;color:var(--blue)}
+.bayi{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.bayi ul{list-style:none;margin:20px 0 28px}.bayi li{padding:8px 0;border-bottom:1px solid var(--line)}
+.bayi .box{background:linear-gradient(135deg,#1E3A9E,#0b1220);border-radius:24px;padding:40px;text-align:center}
+.bayi .box strong{font-size:56px;color:var(--gold);display:block;line-height:1}
+footer .links{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+footer .links a{cursor:pointer;text-decoration:underline}
+dialog{max-width:640px;width:calc(100% - 32px);background:var(--card);color:var(--txt);border:1px solid var(--gold);border-radius:18px;padding:28px}
+dialog::backdrop{background:rgba(0,0,0,.7)}dialog h3{color:var(--gold);margin-bottom:10px}dialog p{color:var(--mut);margin-bottom:10px;font-size:15px}
+@media(max-width:820px){.bayi{grid-template-columns:1fr}.navr .wa span{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+ <a href="#"><img src="img/logo.png" alt="MServer"></a>
+ <ul><li><a href="#paket" data-i="n1">Paketler</a></li><li><a href="#apps" data-i="n2">Uygulamalar</a></li><li><a href="#kurulum" data-i="n3">Kurulum</a></li><li><a href="#bayi" data-i="n4">Bayilik</a></li><li><a href="#sss" data-i="n5">SSS</a></li><li><a href="#iletisim" data-i="n6">İletişim</a></li></ul>
+ <div class="navr"><select class="lang" id="lang" aria-label="Dil"><option value="tr">🇹🇷 TR</option><option value="en">🇬🇧 EN</option><option value="de">🇩🇪 DE</option><option value="nl">🇳🇱 NL</option></select>
+ <a class="btn wa" href="https://wa.me/31683857601" target="_blank">💬 <span>WhatsApp</span></a></div>
+</nav></div></header>
+
+<section class="hero"><div class="wrap">
+ <div style="display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:30px;padding:6px 16px;font-weight:600;font-size:14px;margin-bottom:18px" data-i="h0">🇹🇷 Yurt İçi &amp; 🌍 Yurt Dışı Hizmet</div>
+ <h1 data-i="h1"><span>MS</span><b>erver</b> ile Siz İsteyin, <span>Dünyayı</span> Evinize <b>Getirelim</b></h1>
+ <p data-i="h2">Binlerce canlı kanal, güncel film ve dizi arşivi, maç yayınları. 4K / FHD kalite, donmayan altyapı ve 7/24 WhatsApp destek.</p>
+ <div class="cta"><a class="btn gold" href="#apps" data-i="h3">⬇ Uygulamayı İndir</a><a class="btn ghost" href="https://wa.me/31683857601?text=Merhaba%2C%20MServer%20deneme%20istiyorum" target="_blank" data-i="h4">🎁 Ücretsiz Deneme</a></div>
+ <div class="stats"><div><strong>80.000+</strong><span data-i="s1">Canlı Kanal</span></div><div><strong>150.000+</strong><span data-i="s2">Film & Dizi</span></div><div><strong>4K</strong>Ultra HD</div><div><strong>7/24</strong><span data-i="s3">Destek</span></div></div>
+</div></section>
+
+<div class="strip"><div class="t" id="strip"></div></div>
+
+<section id="ozellik"><div class="wrap">
+ <div class="title"><small data-i="f0">NEDEN MSERVER</small><h2 data-i="f00">Farkı Ekranda Görün</h2></div>
+ <div class="grid">
+  <div class="card"><div class="ico">⚡</div><h3 data-i="f1">Donmayan Yayın</h3><p data-i="f1d">Yedekli sunucu altyapısı; bir sunucu yavaşlarsa uygulama otomatik diğerine geçer.</p></div>
+  <div class="card"><div class="ico">🎬</div><h3 data-i="f2">4K & FHD Kalite</h3><p data-i="f2d">Spor, film ve belgesellerde net görüntü, net ses.</p></div>
+  <div class="card"><div class="ico">⏪</div><h3 data-i="f3">Geri Sarma (Catch-up)</h3><p data-i="f3d">Kaçırdığınız programları geriye dönüp izleyin.</p></div>
+  <div class="card"><div class="ico">👨‍👩‍👧</div><h3 data-i="f4">Çoklu Profil</h3><p data-i="f4d">Tek cihazda 5 kullanıcıya kadar ayrı izleme geçmişi.</p></div>
+  <div class="card"><div class="ico">📺</div><h3 data-i="f5">Tüm Cihazlar</h3><p data-i="f5d">Android, Fire TV, LG, Samsung Smart TV ve Windows.</p></div>
+  <div class="card"><div class="ico">💬</div><h3 data-i="f6">7/24 Destek</h3><p data-i="f6d">Kurulumdan kullanıma her konuda WhatsApp üzerinden hızlı yardım.</p></div>
+ </div>
+</div></section>
+
+<section id="icerik" class="alt"><div class="wrap">
+ <div class="title"><small data-i="c0">İÇERİK</small><h2 data-i="c00">Ne İzlemek İsterseniz</h2></div>
+ <div class="content">
+  <div class="pic"><img src="img/spor.jpg" alt=""><div><h3 data-i="c1">⚽ Canlı Spor</h3><span data-i="c1d">Süper Lig, Avrupa ligleri, Şampiyonlar Ligi</span></div></div>
+  <div class="pic"><img src="img/film.jpg" alt=""><div><h3 data-i="c2">🎬 Filmler</h3><span data-i="c2d">Vizyon ve klasikler, Türkçe dublaj & altyazı</span></div></div>
+  <div class="pic"><img src="img/dizi.jpg" alt=""><div><h3 data-i="c3">📺 Diziler</h3><span data-i="c3d">Yerli ve yabancı diziler, yeni bölümler</span></div></div>
+  <div class="pic"><img src="img/cocuk.jpg" alt=""><div><h3 data-i="c4">🧸 Çocuk & Belgesel</h3><span data-i="c4d">Aile için güvenli içerik</span></div></div>
+ </div>
+</div></section>
+
+<section id="paket"><div class="wrap">
+ <div class="title"><small data-i="p0">PAKETLER</small><h2 data-i="p00">Size Uygun Paketi Seçin</h2><p style="color:var(--mut);margin-top:8px" data-i="p01">Tüm paketler yurt içinde ve yurt dışında geçerlidir. Güncel TL ve Euro fiyatları için WhatsApp'tan yazın.</p></div>
+ <div class="tabs" data-g="pk"><button class="tab on" data-t="pk-tr" data-i="pt1">🇹🇷 Türkiye (₺)</button><button class="tab" data-t="pk-eu" data-i="pt2">🌍 Yurt Dışı (€)</button><button class="tab" data-t="pk-fam" data-i="pt3">👨‍👩‍👧 Aile (2 Cihaz)</button></div>
+ <div class="pane on" id="pk-tr"><div class="grid" id="g-tr"></div></div>
+ <div class="pane" id="pk-eu"><div class="grid" id="g-eu"></div></div>
+ <div class="pane" id="pk-fam"><div class="grid" id="g-fam"></div></div>
+ <div class="tblw"><table class="cmp">
+  <tr><th></th><th data-i="m1">1 Ay</th><th data-i="m3">3 Ay</th><th data-i="m6">6 Ay</th><th data-i="m12">12 Ay</th><th data-i="m24">24 Ay</th></tr>
+  <tr><td data-i="k1">Canlı kanallar</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td></tr>
+  <tr><td data-i="k2">Film & dizi arşivi</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td></tr>
+  <tr><td data-i="k3">4K kalite</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td></tr>
+  <tr><td data-i="k4">Geri sarma (catch-up)</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td></tr>
+  <tr><td data-i="k5">7/24 tam destek</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td></tr>
+  <tr><td data-i="k6">Aylık maliyet</td><td data-i="k6a">Normal</td><td data-i="k6b">Avantajlı</td><td data-i="k6b">Avantajlı</td><td data-i="k6c">Çok avantajlı</td><td data-i="k6d">En avantajlı</td></tr>
+ </table></div>
+ <div class="pay"><span>🏦 Havale / EFT</span><span data-i="py2">💳 Kredi Kartı</span><span>🅿️ PayPal</span><span data-i="py4">₮ Kripto (USDT)</span></div>
+</div></section>
+
+<section id="hiz" class="alt"><div class="wrap" style="text-align:center">
+ <div class="title" style="margin-bottom:20px"><small data-i="z0">HIZ TESTİ</small><h2 data-i="z00">İnternetiniz Yeterli mi?</h2></div>
+ <div class="speed"><div><strong>10 Mbps</strong>HD</div><div><strong>15 Mbps</strong>Full HD</div><div><strong>25 Mbps</strong>4K Ultra HD</div></div>
+ <a class="btn gold" href="https://fast.com" target="_blank" rel="noopener" data-i="z1">🚀 Hızımı Ölç</a>
+</div></section>
+
+<section id="apps"><div class="wrap">
+ <div class="title"><small>APPS</small><h2 data-i="a00">Uygulamalarımızı İndirin</h2></div>
+ <div class="grid">
+  <div class="card app"><img src="img/mserver-icon.png" alt=""><h3>MServer</h3><p data-i="a1">Android telefon, Android TV Box, Fire TV</p><div class="code"><span data-i="dc">Downloader kodu</span><br><b>5071371</b></div><a class="btn gold" href="https://aftv.news/5071371" data-i="da">⬇ APK İndir</a></div>
+  <div class="card app"><img src="img/app-msplayerpro.png" alt=""><h3>MS Player Pro</h3><p data-i="a2">Android, Fire TV – çoklu profil, VLC/Exo oynatıcı</p><div class="code"><span data-i="dc">Downloader kodu</span><br><b>2841906</b></div><a class="btn gold" href="https://www.dropbox.com/scl/fi/yqd6puv7an1zit783ysoj/MS-Player-Pro-1.0.0.apk?rlkey=qr6rgtc3xhb5oo30qsa7d916i&dl=1" data-i="da">⬇ APK İndir</a></div>
+  <div class="card app"><img src="img/app-msprimetv.png" alt=""><h3>MS Prime TV</h3><p data-i="a3">Android & Fire TV – catch-up, abonelik takibi</p><div class="code"><span data-i="dc">Downloader kodu</span><br><b>3770800</b></div><a class="btn gold" href="https://www.dropbox.com/scl/fi/izpyg7nk9aifprrnpcu0m/MS-Prime-TV-v4.apk?rlkey=hi11c2q3jiu17rkwfctmnxrkw&dl=1" data-i="da">⬇ APK İndir</a></div>
+  <div class="card app"><img src="img/app-mservertv.png" alt=""><h3>MServer TV</h3><p>LG webOS & Samsung Tizen Smart TV</p><div class="code"><span data-i="ki">Kurulum için</span><br><b>WhatsApp</b></div><a class="btn gold" href="https://wa.me/31683857601?text=Smart%20TV%20kurulumu" target="_blank" data-i="kr">📺 Kurulum İste</a></div>
+  <div class="card app"><img src="img/app-windows.png" alt=""><h3>MServer Pro IPTV</h3><p>Windows 10 / 11</p><div class="code"><span data-i="kd">Kurulum dosyası</span><br><b>.exe</b></div><a class="btn gold" href="https://aftv.news/3155872" target="_blank" data-i="dl">💻 İndir</a></div>
+ </div>
+</div></section>
+
+<section id="kurulum" class="alt"><div class="wrap" style="max-width:900px">
+ <div class="title"><small data-i="g0">KURULUM REHBERİ</small><h2 data-i="g00">Cihazınızı Seçin</h2></div>
+ <div class="tabs" data-g="gd"><button class="tab on" data-t="gd1">🔥 Fire TV</button><button class="tab" data-t="gd2">🤖 Android TV / Box</button><button class="tab" data-t="gd3" data-i="gt3">📱 Telefon</button><button class="tab" data-t="gd4">📺 LG</button><button class="tab" data-t="gd5">📺 Samsung</button><button class="tab" data-t="gd6">💻 Windows</button></div>
+ <div class="card guide">
+  <div class="pane on" id="gd1" data-i="gd1"><ol><li><b>Ayarlar → Fire TV'm → Geliştirici seçenekleri</b> → “Bilinmeyen kaynaklardan uygulamalar” açın.</li><li>Ana ekranda arama → <b>Downloader</b> uygulamasını indirip açın.</li><li>Kod kutusuna uygulamanın kodunu yazın (ör. MServer: <b>5071371</b>) ve <b>Go</b> deyin.</li><li>İndirme bitince <b>Yükle</b> deyin, ardından uygulamayı açın.</li><li>Size verilen <b>aktivasyon kodunu</b> girin. İyi seyirler!</li></ol></div>
+  <div class="pane" id="gd2" data-i="gd2"><ol><li><b>Google Play</b>'den <b>Downloader by AFTVnews</b> uygulamasını kurun.</li><li>Ayarlar → Güvenlik → <b>Bilinmeyen kaynaklar</b> iznini Downloader'a verin.</li><li>Downloader'da uygulama kodunu yazın ve <b>Go</b> deyin.</li><li>APK'yı yükleyin, açın ve aktivasyon kodunuzu girin.</li></ol></div>
+  <div class="pane" id="gd3" data-i="gd3"><ol><li>Telefonda bu sayfadaki <b>APK İndir</b> butonuna basın.</li><li>İndirilen dosyaya dokunun; sorulursa <b>bu kaynaktan yüklemeye izin ver</b> deyin.</li><li>Uygulamayı açın, aktivasyon kodunu girin.</li><li>iPhone için WhatsApp'tan bize yazın, uygun uygulamayı önerelim.</li></ol></div>
+  <div class="pane" id="gd4" data-i="gd4"><ol><li>WhatsApp'tan <b>LG TV kurulumu</b> isteyin; TV modelinizi ve webOS sürümünüzü yazın.</li><li>Size gönderilen adımlarla <b>MServer TV</b> uygulaması kurulur.</li><li>Uygulamayı açın, aktivasyon kodunu girin.</li></ol></div>
+  <div class="pane" id="gd5" data-i="gd5"><ol><li>WhatsApp'tan <b>Samsung TV kurulumu</b> isteyin; TV modelinizi yazın.</li><li>Size gönderilen adımlarla <b>MServer TV</b> uygulaması kurulur.</li><li>Uygulamayı açın, aktivasyon kodunu girin.</li></ol></div>
+  <div class="pane" id="gd6" data-i="gd6"><ol><li>Bu sayfadaki <b>MServer Pro IPTV</b> kartında <b>İndir</b> butonuna basın.</li><li>İnen <b>.exe</b> kurulum dosyasını çalıştırın; Windows uyarı verirse “Ek bilgi → Yine de çalıştır” deyin.</li><li>Masaüstündeki simgeden açın, aktivasyon kodunu girin.</li></ol></div>
+ </div>
+ <div class="dev" style="margin-top:40px"><span>🤖 Android</span><span>🔥 Fire TV Stick</span><span>📺 LG webOS</span><span>📺 Samsung Tizen</span><span>📦 TV Box</span><span>💻 Windows</span></div>
+</div></section>
+
+<section id="bayi"><div class="wrap">
+ <div class="bayi">
+  <div><div class="title" style="text-align:left;margin-bottom:10px"><small data-i="b0">BAYİLİK</small><h2 data-i="b00">MServer Bayisi Olun, Kazanın</h2></div>
+   <p style="color:var(--mut)" data-i="b01">Kendi müşterilerinize MServer satın, kazancınızı siz belirleyin.</p>
+   <ul data-i="b02"><li>✔ Özel bayi paneli ve kredi sistemi</li><li>✔ Toplu alımda indirimli fiyatlar</li><li>✔ Hazır uygulamalar ve kurulum desteği</li><li>✔ Yurt içi ve yurt dışı satış</li></ul>
+   <a class="btn gold" href="https://wa.me/31683857601?text=Bayilik%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum" target="_blank" data-i="b03">🤝 Bayilik Başvurusu</a></div>
+  <div class="box"><strong>MS</strong><p style="margin-top:14px;font-size:20px;font-weight:600" data-i="b04">Siz satın, biz destekleyelim</p></div>
+ </div>
+</div></section>
+
+<section id="sss" class="alt"><div class="wrap" style="max-width:820px">
+ <div class="title"><small data-i="q0">SSS</small><h2 data-i="q00">Sık Sorulan Sorular</h2></div>
+ <details><summary data-i="q1">Ücretsiz deneme var mı?</summary><p data-i="q1d">Evet. WhatsApp'tan yazın, size deneme tanımlayalım.</p></details>
+ <details><summary data-i="q2">Yurt dışında da çalışır mı?</summary><p data-i="q2d">Evet. MServer hem Türkiye'de hem yurt dışında (Avrupa ve tüm dünyada) çalışır.</p></details>
+ <details><summary data-i="q3">Hangi cihazlarda çalışır?</summary><p data-i="q3d">Android telefon/tablet, Android TV Box, Fire TV Stick, LG ve Samsung Smart TV, Windows bilgisayar.</p></details>
+ <details><summary data-i="q4">İnternet hızım ne kadar olmalı?</summary><p data-i="q4d">HD için 10 Mbps, 4K için 25 Mbps ve üzeri önerilir.</p></details>
+ <details><summary data-i="q5">Aile paketi nedir?</summary><p data-i="q5d">Aynı anda 2 cihazda izleme imkânı veren pakettir; evde iki TV için idealdir.</p></details>
+ <details><summary data-i="q6">Uygulama güncellemesi nasıl olur?</summary><p data-i="q6d">Uygulamalarımız yeni sürümü kendisi bildirir; tek tuşla güncellenir.</p></details>
+ <details><summary data-i="q7">Ödeme nasıl yapılır?</summary><p data-i="q7d">Havale/EFT, kredi kartı, PayPal veya kripto ile. Detaylar için WhatsApp'tan yazın.</p></details>
+</div></section>
+
+<section id="iletisim"><div class="wrap">
+ <div class="contact">
+  <img src="img/mserver-icon.png" alt="MServer">
+  <h2 data-i="i1">Hemen İletişime Geçin</h2>
+  <p style="color:var(--mut);margin:8px 0 24px"><span data-i="i2">Deneme, paket ve kurulum için 7/24 WhatsApp destek</span><br>WhatsApp: <b>+31 68 385 7601</b></p>
+  <a class="btn wa" href="https://wa.me/31683857601" target="_blank" data-i="i3">💬 WhatsApp'tan Yaz</a>
+ </div>
+</div></section>
+
+<footer><div class="wrap"><img src="img/logo.png" alt="" style="height:34px;margin-bottom:8px">
+ <div class="links"><a data-d="d-gizlilik" data-i="l1">Gizlilik Politikası</a><a data-d="d-iade" data-i="l2">İade Koşulları</a><a data-d="d-kosul" data-i="l3">Kullanım Koşulları</a></div>
+ © 2026 MServer – <span data-i="l4">Tüm hakları saklıdır.</span></div></footer>
+
+<dialog id="d-gizlilik"><h3 data-i="l1">Gizlilik Politikası</h3><div data-i="d1"><p>MServer, hizmeti sunmak için yalnızca gerekli bilgileri (WhatsApp numarası, cihaz aktivasyon bilgisi) kullanır.</p><p>Bilgileriniz üçüncü kişilerle paylaşılmaz ve satılmaz. Bu site çerez veya takip aracı kullanmaz.</p><p>Bilgilerinizin silinmesini WhatsApp üzerinden istediğiniz zaman talep edebilirsiniz.</p></div><button class="btn gold" onclick="this.closest('dialog').close()" data-i="ok">Kapat</button></dialog>
+<dialog id="d-iade"><h3 data-i="l2">İade Koşulları</h3><div data-i="d2"><p>Satın almadan önce ücretsiz deneme ile hizmeti test etmenizi öneririz.</p><p>Teknik bir sorun nedeniyle hizmet sağlanamazsa önce destek ekibimiz çözüm sunar; çözülemezse kullanılmayan süre için iade veya süre uzatma yapılır.</p><p>İade talepleri WhatsApp üzerinden iletilir.</p></div><button class="btn gold" onclick="this.closest('dialog').close()" data-i="ok">Kapat</button></dialog>
+<dialog id="d-kosul"><h3 data-i="l3">Kullanım Koşulları</h3><div data-i="d3"><p>Abonelik kişiseldir; paket kapsamındaki cihaz sayısı aşılamaz.</p><p>Aktivasyon kodunun başkalarıyla paylaşılması durumunda hesap askıya alınabilir.</p><p>Kanal listesi ve içerikler yayıncılara bağlı olarak değişebilir.</p></div><button class="btn gold" onclick="this.closest('dialog').close()" data-i="ok">Kapat</button></dialog>
+
+<a class="float" href="https://wa.me/31683857601" target="_blank" aria-label="WhatsApp"><svg width="32" height="32" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .3-3.4-.7-2.9-1.2-4.7-4.2-4.9-4.4-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.2.6.4.1.1.1.7-.1 1.4z"/></svg></a>
+
+<script>
+var WA='https://wa.me/31683857601?text=';
+var ULKE=[['🇹🇷','Türkiye','Turkey','Türkei','Turkije'],['🇳🇱','Hollanda','Netherlands','Niederlande','Nederland'],['🇩🇪','Almanya','Germany','Deutschland','Duitsland'],['🇧🇪','Belçika','Belgium','Belgien','België'],['🇫🇷','Fransa','France','Frankreich','Frankrijk'],['🇬🇧','İngiltere','UK','UK','VK'],['🇦🇹','Avusturya','Austria','Österreich','Oostenrijk'],['🇨🇭','İsviçre','Switzerland','Schweiz','Zwitserland'],['🇸🇪','İsveç','Sweden','Schweden','Zweden'],['🇩🇰','Danimarka','Denmark','Dänemark','Denemarken'],['🇳🇴','Norveç','Norway','Norwegen','Noorwegen'],['🇮🇹','İtalya','Italy','Italien','Italië'],['🇪🇸','İspanya','Spain','Spanien','Spanje'],['🇵🇹','Portekiz','Portugal','Portugal','Portugal'],['🇵🇱','Polonya','Poland','Polen','Polen'],['🇬🇷','Yunanistan','Greece','Griechenland','Griekenland'],['🇦🇿','Azerbaycan','Azerbaijan','Aserbaidschan','Azerbeidzjan'],['🇸🇦','Arap Kanalları','Arabic','Arabisch','Arabisch'],['🇺🇸','ABD','USA','USA','VS'],['🇨🇦','Kanada','Canada','Kanada','Canada'],['🇮🇳','Hindistan','India','Indien','India'],['🇷🇺','Rusya','Russia','Russland','Rusland']];
+var L={en:{n1:'Plans',n2:'Apps',n3:'Setup',n4:'Resellers',n5:'FAQ',n6:'Contact',h0:'🇹🇷 Turkey &amp; 🌍 Worldwide Service',h1:'With <span>MS</span><b>erver</b>, You Ask, We Bring <span>the World</span> <b>Home</b>',h2:'Thousands of live channels, the latest movies and series, live matches. 4K / FHD quality, buffer-free servers and 24/7 WhatsApp support.',h3:'⬇ Download the App',h4:'🎁 Free Trial',s1:'Live Channels',s2:'Movies & Series',s3:'Support',f0:'WHY MSERVER',f00:'See the Difference on Screen',f1:'No Buffering',f1d:'Redundant servers; if one slows down the app switches automatically.',f2:'4K & FHD Quality',f2d:'Sharp picture and clear sound for sports, movies and documentaries.',f3:'Catch-up',f3d:'Go back and watch the shows you missed.',f4:'Multiple Profiles',f4d:'Up to 5 users with separate watch history on one device.',f5:'All Devices',f5d:'Android, Fire TV, LG, Samsung Smart TV and Windows.',f6:'24/7 Support',f6d:'Fast help on WhatsApp, from setup to daily use.',c0:'CONTENT',c00:'Whatever You Want to Watch',c1:'⚽ Live Sports',c1d:'Turkish Süper Lig, European leagues, Champions League',c2:'🎬 Movies',c2d:'New releases and classics, dubbed & subtitled',c3:'📺 Series',c3d:'Turkish and international series, new episodes',c4:'🧸 Kids & Documentary',c4d:'Safe content for the whole family',p0:'PLANS',p00:'Choose Your Plan',p01:'All plans work in Turkey and abroad. Message us on WhatsApp for current TL and Euro prices.',pt1:'🇹🇷 Turkey (₺)',pt2:'🌍 Abroad (€)',pt3:'👨‍👩‍👧 Family (2 Devices)',m1:'1 Month',m3:'3 Months',m6:'6 Months',m12:'12 Months',m24:'24 Months',k1:'Live channels',k2:'Movies & series',k3:'4K quality',k4:'Catch-up',k5:'24/7 full support',k6:'Monthly cost',k6a:'Standard',k6b:'Good value',k6c:'Great value',k6d:'Best value',py2:'💳 Credit Card',py4:'₮ Crypto (USDT)',z0:'SPEED TEST',z00:'Is Your Internet Fast Enough?',z1:'🚀 Test My Speed',a00:'Download Our Apps',a1:'Android phone, Android TV Box, Fire TV',a2:'Android, Fire TV – multi-profile, VLC/Exo player',a3:'Android & Fire TV – catch-up, subscription tracking',dc:'Downloader code',dl:'⬇ Download',da:'⬇ Download APK',ki:'Setup via',kr:'📺 Request Setup',kd:'Installer',g0:'SETUP GUIDE',g00:'Choose Your Device',gt3:'📱 Phone',gd1:'<ol><li><b>Settings → My Fire TV → Developer options</b> → turn on “Apps from unknown sources”.</li><li>Search → install and open <b>Downloader</b>.</li><li>Enter the app code (e.g. MServer: <b>5071371</b>) and press <b>Go</b>.</li><li>When the download finishes press <b>Install</b>, then open the app.</li><li>Enter your <b>activation code</b>. Enjoy!</li></ol>',gd2:'<ol><li>Install <b>Downloader by AFTVnews</b> from <b>Google Play</b>.</li><li>Settings → Security → allow <b>unknown sources</b> for Downloader.</li><li>Enter the app code in Downloader and press <b>Go</b>.</li><li>Install the APK, open it and enter your activation code.</li></ol>',gd3:'<ol><li>Tap the <b>Download APK</b> button on this page on your phone.</li><li>Open the downloaded file; if asked, <b>allow installs from this source</b>.</li><li>Open the app and enter your activation code.</li><li>For iPhone, message us on WhatsApp and we will suggest a suitable app.</li></ol>',gd4:'<ol><li>Request <b>LG TV setup</b> on WhatsApp with your TV model and webOS version.</li><li>Follow the steps we send to install <b>MServer TV</b>.</li><li>Open the app and enter your activation code.</li></ol>',gd5:'<ol><li>Request <b>Samsung TV setup</b> on WhatsApp with your TV model.</li><li>Follow the steps we send to install <b>MServer TV</b>.</li><li>Open the app and enter your activation code.</li></ol>',gd6:'<ol><li>Press <b>Download</b> on the <b>MServer Pro IPTV</b> card on this page.</li><li>Run the downloaded <b>.exe</b> installer; if Windows warns, choose “More info → Run anyway”.</li><li>Open it from the desktop icon and enter your activation code.</li></ol>',b0:'RESELLERS',b00:'Become an MServer Reseller',b01:'Sell MServer to your own customers and set your own margin.',b02:'<li>✔ Dedicated reseller panel and credit system</li><li>✔ Discounted bulk prices</li><li>✔ Ready-made apps and setup support</li><li>✔ Sell in Turkey and abroad</li>',b03:'🤝 Apply as Reseller',b04:'You sell, we support',q0:'FAQ',q00:'Frequently Asked Questions',q1:'Is there a free trial?',q1d:'Yes. Message us on WhatsApp and we will set up a trial.',q2:'Does it work abroad?',q2d:'Yes. MServer works in Turkey and abroad (Europe and worldwide).',q3:'Which devices are supported?',q3d:'Android phone/tablet, Android TV Box, Fire TV Stick, LG and Samsung Smart TV, Windows PC.',q4:'How fast should my internet be?',q4d:'10 Mbps for HD, 25 Mbps or more for 4K.',q5:'What is the family plan?',q5d:'It lets you watch on 2 devices at the same time – ideal for two TVs at home.',q6:'How do app updates work?',q6d:'Our apps notify you of new versions and update with one tap.',q7:'How do I pay?',q7d:'Bank transfer, credit card, PayPal or crypto. Message us on WhatsApp for details.',i1:'Get in Touch',i2:'24/7 WhatsApp support for trials, plans and setup',i3:'💬 Message on WhatsApp',l1:'Privacy Policy',l2:'Refund Policy',l3:'Terms of Use',l4:'All rights reserved.',ok:'Close',d1:'<p>MServer only uses the information needed to provide the service (WhatsApp number, device activation data).</p><p>Your data is never shared with or sold to third parties. This site uses no cookies or trackers.</p><p>You can ask us on WhatsApp to delete your data at any time.</p>',d2:'<p>We recommend testing the service with a free trial before buying.</p><p>If the service cannot be provided due to a technical issue, our support team first offers a solution; if it cannot be solved, the unused period is refunded or extended.</p><p>Refund requests are made via WhatsApp.</p>',d3:'<p>Subscriptions are personal; the number of devices in the plan cannot be exceeded.</p><p>Sharing your activation code may lead to account suspension.</p><p>Channel lists and content may change depending on broadcasters.</p>',buy:'💬 Buy on WhatsApp',best:'MOST POPULAR',ask:'Ask for price',pf:['All channels','Movies & series','4K quality','24/7 full support'],pfam:['2 devices at once','All channels','Movies & series','24/7 full support']},
+de:{n1:'Pakete',n2:'Apps',n3:'Einrichtung',n4:'Händler',n5:'FAQ',n6:'Kontakt',h0:'🇹🇷 Türkei &amp; 🌍 Weltweit',h1:'Mit <span>MS</span><b>erver</b>: Sie wünschen, wir bringen <span>die Welt</span> zu Ihnen <b>nach Hause</b>',h2:'Tausende Live-Sender, aktuelle Filme und Serien, Live-Fußball. 4K / FHD, ruckelfreie Server und 24/7 WhatsApp-Support.',h3:'⬇ App herunterladen',h4:'🎁 Gratis testen',s1:'Live-Sender',s2:'Filme & Serien',s3:'Support',f0:'WARUM MSERVER',f00:'Den Unterschied sehen',f1:'Kein Ruckeln',f1d:'Redundante Server; wird einer langsam, wechselt die App automatisch.',f2:'4K & FHD Qualität',f2d:'Scharfes Bild und klarer Ton bei Sport, Filmen und Dokus.',f3:'Catch-up',f3d:'Verpasste Sendungen nachträglich ansehen.',f4:'Mehrere Profile',f4d:'Bis zu 5 Nutzer mit eigenem Verlauf auf einem Gerät.',f5:'Alle Geräte',f5d:'Android, Fire TV, LG, Samsung Smart TV und Windows.',f6:'24/7 Support',f6d:'Schnelle Hilfe per WhatsApp – von der Einrichtung bis zur Nutzung.',c0:'INHALTE',c00:'Alles, was Sie sehen möchten',c1:'⚽ Live-Sport',c1d:'Süper Lig, europäische Ligen, Champions League',c2:'🎬 Filme',c2d:'Neuerscheinungen und Klassiker, synchronisiert & mit Untertitel',c3:'📺 Serien',c3d:'Türkische und internationale Serien, neue Folgen',c4:'🧸 Kinder & Doku',c4d:'Sichere Inhalte für die ganze Familie',p0:'PAKETE',p00:'Wählen Sie Ihr Paket',p01:'Alle Pakete gelten in der Türkei und im Ausland. Aktuelle TL- und Euro-Preise per WhatsApp.',pt1:'🇹🇷 Türkei (₺)',pt2:'🌍 Ausland (€)',pt3:'👨‍👩‍👧 Familie (2 Geräte)',m1:'1 Monat',m3:'3 Monate',m6:'6 Monate',m12:'12 Monate',m24:'24 Monate',k1:'Live-Sender',k2:'Filme & Serien',k3:'4K Qualität',k4:'Catch-up',k5:'24/7 voller Support',k6:'Monatliche Kosten',k6a:'Standard',k6b:'Günstig',k6c:'Sehr günstig',k6d:'Am günstigsten',py2:'💳 Kreditkarte',py4:'₮ Krypto (USDT)',z0:'SPEEDTEST',z00:'Ist Ihr Internet schnell genug?',z1:'🚀 Geschwindigkeit messen',a00:'Unsere Apps herunterladen',a1:'Android-Handy, Android TV Box, Fire TV',a2:'Android, Fire TV – Mehrfachprofile, VLC/Exo-Player',a3:'Android & Fire TV – Catch-up, Abo-Übersicht',dc:'Downloader-Code',dl:'⬇ Herunterladen',da:'⬇ APK herunterladen',ki:'Einrichtung per',kr:'📺 Einrichtung anfragen',kd:'Installationsdatei',g0:'ANLEITUNG',g00:'Wählen Sie Ihr Gerät',gt3:'📱 Handy',gd1:'<ol><li><b>Einstellungen → Mein Fire TV → Entwickleroptionen</b> → „Apps unbekannter Herkunft“ aktivieren.</li><li>Suche → <b>Downloader</b> installieren und öffnen.</li><li>App-Code eingeben (z. B. MServer: <b>5071371</b>) und <b>Go</b> drücken.</li><li>Nach dem Download <b>Installieren</b> drücken und die App öffnen.</li><li><b>Aktivierungscode</b> eingeben. Viel Spaß!</li></ol>',gd2:'<ol><li><b>Downloader by AFTVnews</b> aus <b>Google Play</b> installieren.</li><li>Einstellungen → Sicherheit → <b>unbekannte Quellen</b> für Downloader erlauben.</li><li>App-Code im Downloader eingeben und <b>Go</b> drücken.</li><li>APK installieren, öffnen und Aktivierungscode eingeben.</li></ol>',gd3:'<ol><li>Auf dem Handy den Button <b>APK herunterladen</b> antippen.</li><li>Heruntergeladene Datei öffnen; falls gefragt, <b>Installation aus dieser Quelle erlauben</b>.</li><li>App öffnen und Aktivierungscode eingeben.</li><li>Für iPhone schreiben Sie uns per WhatsApp – wir empfehlen eine passende App.</li></ol>',gd4:'<ol><li>Per WhatsApp <b>LG-TV-Einrichtung</b> anfragen, mit TV-Modell und webOS-Version.</li><li>Mit unseren Schritten wird <b>MServer TV</b> installiert.</li><li>App öffnen und Aktivierungscode eingeben.</li></ol>',gd5:'<ol><li>Per WhatsApp <b>Samsung-TV-Einrichtung</b> anfragen, mit TV-Modell.</li><li>Mit unseren Schritten wird <b>MServer TV</b> installiert.</li><li>App öffnen und Aktivierungscode eingeben.</li></ol>',gd6:'<ol><li>Auf dieser Seite bei <b>MServer Pro IPTV</b> auf <b>Herunterladen</b> klicken.</li><li>Die heruntergeladene <b>.exe</b>-Datei starten; bei Windows-Warnung „Weitere Informationen → Trotzdem ausführen“.</li><li>Über das Desktop-Symbol öffnen und Aktivierungscode eingeben.</li></ol>',b0:'HÄNDLER',b00:'Werden Sie MServer-Händler',b01:'Verkaufen Sie MServer an Ihre Kunden und bestimmen Sie Ihren Gewinn.',b02:'<li>✔ Eigenes Händler-Panel und Kreditsystem</li><li>✔ Rabatte bei Großabnahme</li><li>✔ Fertige Apps und Einrichtungshilfe</li><li>✔ Verkauf in der Türkei und im Ausland</li>',b03:'🤝 Als Händler bewerben',b04:'Sie verkaufen, wir unterstützen',q0:'FAQ',q00:'Häufige Fragen',q1:'Gibt es einen Gratistest?',q1d:'Ja. Schreiben Sie uns per WhatsApp, wir richten einen Test ein.',q2:'Funktioniert es im Ausland?',q2d:'Ja. MServer funktioniert in der Türkei und im Ausland (Europa und weltweit).',q3:'Welche Geräte werden unterstützt?',q3d:'Android-Handy/Tablet, Android TV Box, Fire TV Stick, LG und Samsung Smart TV, Windows-PC.',q4:'Wie schnell muss mein Internet sein?',q4d:'10 Mbit/s für HD, 25 Mbit/s oder mehr für 4K.',q5:'Was ist das Familienpaket?',q5d:'Gleichzeitig auf 2 Geräten schauen – ideal für zwei Fernseher zu Hause.',q6:'Wie funktionieren App-Updates?',q6d:'Unsere Apps melden neue Versionen und aktualisieren sich per Knopfdruck.',q7:'Wie bezahle ich?',q7d:'Überweisung, Kreditkarte, PayPal oder Krypto. Details per WhatsApp.',i1:'Kontaktieren Sie uns',i2:'24/7 WhatsApp-Support für Test, Pakete und Einrichtung',i3:'💬 Per WhatsApp schreiben',l1:'Datenschutz',l2:'Rückerstattung',l3:'Nutzungsbedingungen',l4:'Alle Rechte vorbehalten.',ok:'Schließen',d1:'<p>MServer nutzt nur die für den Dienst nötigen Daten (WhatsApp-Nummer, Geräteaktivierung).</p><p>Ihre Daten werden nicht an Dritte weitergegeben oder verkauft. Diese Seite nutzt keine Cookies oder Tracker.</p><p>Sie können die Löschung Ihrer Daten jederzeit per WhatsApp verlangen.</p>',d2:'<p>Wir empfehlen, den Dienst vor dem Kauf gratis zu testen.</p><p>Kann der Dienst aus technischen Gründen nicht erbracht werden, bietet unser Support zuerst eine Lösung; andernfalls wird die ungenutzte Zeit erstattet oder verlängert.</p><p>Erstattungen werden per WhatsApp beantragt.</p>',d3:'<p>Abos sind persönlich; die Geräteanzahl des Pakets darf nicht überschritten werden.</p><p>Bei Weitergabe des Aktivierungscodes kann das Konto gesperrt werden.</p><p>Senderlisten und Inhalte können sich je nach Anbieter ändern.</p>',buy:'💬 Per WhatsApp kaufen',best:'AM BELIEBTESTEN',ask:'Preis anfragen',pf:['Alle Sender','Filme & Serien','4K Qualität','24/7 voller Support'],pfam:['2 Geräte gleichzeitig','Alle Sender','Filme & Serien','24/7 voller Support']},
+nl:{n1:'Pakketten',n2:'Apps',n3:'Installatie',n4:'Resellers',n5:'FAQ',n6:'Contact',h0:'🇹🇷 Turkije &amp; 🌍 Wereldwijd',h1:'Met <span>MS</span><b>erver</b>: u vraagt, wij brengen <span>de wereld</span> bij u <b>thuis</b>',h2:'Duizenden live zenders, de nieuwste films en series, live wedstrijden. 4K / FHD, haperingsvrije servers en 24/7 WhatsApp-support.',h3:'⬇ App downloaden',h4:'🎁 Gratis proberen',s1:'Live zenders',s2:'Films & series',s3:'Support',f0:'WAAROM MSERVER',f00:'Zie het verschil op uw scherm',f1:'Geen haperingen',f1d:'Reserve-servers; wordt er één traag, dan schakelt de app automatisch over.',f2:'4K & FHD kwaliteit',f2d:'Scherp beeld en helder geluid bij sport, films en documentaires.',f3:'Terugkijken',f3d:'Gemiste programma’s later terugkijken.',f4:'Meerdere profielen',f4d:'Tot 5 gebruikers met eigen kijkgeschiedenis op één apparaat.',f5:'Alle apparaten',f5d:'Android, Fire TV, LG, Samsung Smart TV en Windows.',f6:'24/7 support',f6d:'Snelle hulp via WhatsApp, van installatie tot gebruik.',c0:'AANBOD',c00:'Alles wat u wilt kijken',c1:'⚽ Live sport',c1d:'Süper Lig, Europese competities, Champions League',c2:'🎬 Films',c2d:'Nieuwe releases en klassiekers, nagesynchroniseerd & ondertiteld',c3:'📺 Series',c3d:'Turkse en internationale series, nieuwe afleveringen',c4:'🧸 Kids & documentaires',c4d:'Veilige inhoud voor het hele gezin',p0:'PAKKETTEN',p00:'Kies uw pakket',p01:'Alle pakketten werken in Turkije en in het buitenland. Actuele TL- en europrijzen via WhatsApp.',pt1:'🇹🇷 Turkije (₺)',pt2:'🌍 Buitenland (€)',pt3:'👨‍👩‍👧 Gezin (2 apparaten)',m1:'1 maand',m3:'3 maanden',m6:'6 maanden',m12:'12 maanden',m24:'24 maanden',k1:'Live zenders',k2:'Films & series',k3:'4K kwaliteit',k4:'Terugkijken',k5:'24/7 volledige support',k6:'Kosten per maand',k6a:'Standaard',k6b:'Voordelig',k6c:'Zeer voordelig',k6d:'Voordeligst',py2:'💳 Creditcard',py4:'₮ Crypto (USDT)',z0:'SNELHEIDSTEST',z00:'Is uw internet snel genoeg?',z1:'🚀 Meet mijn snelheid',a00:'Download onze apps',a1:'Android-telefoon, Android TV Box, Fire TV',a2:'Android, Fire TV – meerdere profielen, VLC/Exo-speler',a3:'Android & Fire TV – terugkijken, abonnementsoverzicht',dc:'Downloader-code',dl:'⬇ Downloaden',da:'⬇ APK downloaden',ki:'Installatie via',kr:'📺 Installatie aanvragen',kd:'Installatiebestand',g0:'HANDLEIDING',g00:'Kies uw apparaat',gt3:'📱 Telefoon',gd1:'<ol><li><b>Instellingen → Mijn Fire TV → Opties voor ontwikkelaars</b> → „Apps van onbekende bronnen“ aanzetten.</li><li>Zoeken → <b>Downloader</b> installeren en openen.</li><li>App-code invoeren (bijv. MServer: <b>5071371</b>) en op <b>Go</b> drukken.</li><li>Na het downloaden op <b>Installeren</b> drukken en de app openen.</li><li>Uw <b>activatiecode</b> invoeren. Veel kijkplezier!</li></ol>',gd2:'<ol><li>Installeer <b>Downloader by AFTVnews</b> via <b>Google Play</b>.</li><li>Instellingen → Beveiliging → <b>onbekende bronnen</b> toestaan voor Downloader.</li><li>App-code invoeren in Downloader en op <b>Go</b> drukken.</li><li>APK installeren, openen en activatiecode invoeren.</li></ol>',gd3:'<ol><li>Tik op uw telefoon op de knop <b>APK downloaden</b>.</li><li>Open het bestand; indien gevraagd, <b>installeren vanaf deze bron toestaan</b>.</li><li>Open de app en voer uw activatiecode in.</li><li>Voor iPhone: stuur ons een WhatsApp, dan adviseren wij een geschikte app.</li></ol>',gd4:'<ol><li>Vraag via WhatsApp <b>LG-tv-installatie</b> aan met uw tv-model en webOS-versie.</li><li>Met onze stappen wordt <b>MServer TV</b> geïnstalleerd.</li><li>Open de app en voer uw activatiecode in.</li></ol>',gd5:'<ol><li>Vraag via WhatsApp <b>Samsung-tv-installatie</b> aan met uw tv-model.</li><li>Met onze stappen wordt <b>MServer TV</b> geïnstalleerd.</li><li>Open de app en voer uw activatiecode in.</li></ol>',gd6:'<ol><li>Klik op deze pagina bij <b>MServer Pro IPTV</b> op <b>Downloaden</b>.</li><li>Start het gedownloade <b>.exe</b>-bestand; bij een Windows-waarschuwing „Meer info → Toch uitvoeren“.</li><li>Open via het bureaubladpictogram en voer uw activatiecode in.</li></ol>',b0:'RESELLERS',b00:'Word MServer-reseller',b01:'Verkoop MServer aan uw eigen klanten en bepaal zelf uw marge.',b02:'<li>✔ Eigen resellerpaneel en creditsysteem</li><li>✔ Korting bij grote afname</li><li>✔ Kant-en-klare apps en installatiehulp</li><li>✔ Verkoop in Turkije en het buitenland</li>',b03:'🤝 Aanmelden als reseller',b04:'U verkoopt, wij ondersteunen',q0:'FAQ',q00:'Veelgestelde vragen',q1:'Is er een gratis proefperiode?',q1d:'Ja. Stuur ons een WhatsApp, dan zetten wij een test klaar.',q2:'Werkt het in het buitenland?',q2d:'Ja. MServer werkt in Turkije en in het buitenland (Europa en wereldwijd).',q3:'Welke apparaten worden ondersteund?',q3d:'Android-telefoon/tablet, Android TV Box, Fire TV Stick, LG en Samsung Smart TV, Windows-pc.',q4:'Hoe snel moet mijn internet zijn?',q4d:'10 Mbps voor HD, 25 Mbps of meer voor 4K.',q5:'Wat is het gezinspakket?',q5d:'Tegelijk kijken op 2 apparaten – ideaal voor twee tv’s thuis.',q6:'Hoe werken app-updates?',q6d:'Onze apps melden nieuwe versies en updaten met één druk op de knop.',q7:'Hoe betaal ik?',q7d:'Bankoverschrijving, creditcard, PayPal of crypto. Details via WhatsApp.',i1:'Neem contact op',i2:'24/7 WhatsApp-support voor proef, pakketten en installatie',i3:'💬 Stuur een WhatsApp',l1:'Privacybeleid',l2:'Terugbetaling',l3:'Gebruiksvoorwaarden',l4:'Alle rechten voorbehouden.',ok:'Sluiten',d1:'<p>MServer gebruikt alleen de gegevens die nodig zijn voor de dienst (WhatsApp-nummer, apparaatactivatie).</p><p>Uw gegevens worden niet gedeeld met of verkocht aan derden. Deze site gebruikt geen cookies of trackers.</p><p>U kunt via WhatsApp altijd vragen om uw gegevens te verwijderen.</p>',d2:'<p>Wij raden aan de dienst eerst gratis te testen.</p><p>Kan de dienst door een technisch probleem niet geleverd worden, dan biedt onze support eerst een oplossing; lukt dat niet, dan wordt de ongebruikte periode terugbetaald of verlengd.</p><p>Terugbetalingen vraagt u aan via WhatsApp.</p>',d3:'<p>Abonnementen zijn persoonlijk; het aantal apparaten in het pakket mag niet worden overschreden.</p><p>Het delen van uw activatiecode kan leiden tot blokkering.</p><p>Zenderlijsten en inhoud kunnen per omroep wijzigen.</p>',buy:'💬 Kopen via WhatsApp',best:'MEEST GEKOZEN',ask:'Prijs opvragen',pf:['Alle zenders','Films & series','4K kwaliteit','24/7 volledige support'],pfam:['2 apparaten tegelijk','Alle zenders','Films & series','24/7 volledige support']}};
+var TR={buy:'💬 WhatsApp ile Satın Al',best:'EN ÇOK TERCİH',ask:'Fiyat Sor',pf:['Tüm kanallar','Film & dizi arşivi','4K kalite','7/24 tam destek'],pfam:['Aynı anda 2 cihaz','Tüm kanallar','Film & dizi arşivi','7/24 tam destek']};
+var AY={tr:['1 Ay','3 Ay','6 Ay','12 Ay','24 Ay'],en:['1 Month','3 Months','6 Months','12 Months','24 Months'],de:['1 Monat','3 Monate','6 Monate','12 Monate','24 Monate'],nl:['1 maand','3 maanden','6 maanden','12 maanden','24 maanden']};
+var PB={tr:'₺ TL',eu:'€ EURO',fam:'₺ TL / € EURO'};var GRUP={tr:'',eu:' (Yurt dışı €)',fam:' (Aile 2 cihaz)'};
+function paket(dil){var d=dil=='tr'?TR:L[dil],ay=AY[dil],ayAd=['1','3','6','12','24'];
+ ['tr','eu','fam'].forEach(function(g){var h='';ay.forEach(function(a,i){var best=i==3,f=g=='fam'?d.pfam:d.pf;
+  h+='<div class="card price'+(best?' best':'')+'">'+(best?'<span class="badge">'+d.best+'</span>':'')+'<h3>'+a+'</h3><div class="p"><small>'+PB[g]+'</small>'+d.ask+'</div><ul>'+f.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul><a class="btn '+(best?'gold':'ghost')+'" target="_blank" href="'+WA+encodeURIComponent(ayAd[i]+' aylık paket'+GRUP[g])+'">'+d.buy+'</a></div>'});
+  document.getElementById('g-'+g).innerHTML=h})}
+function serit(dil){var k={tr:1,en:2,de:3,nl:4}[dil],h=ULKE.map(function(u){return'<span>'+u[0]+' '+u[k]+'</span>'}).join('');document.getElementById('strip').innerHTML=h+h}
+var orj={};document.querySelectorAll('[data-i]').forEach(function(e,n){e.dataset.n=n;orj[n]=e.innerHTML});
+function dil(x){document.documentElement.lang=x;document.querySelectorAll('[data-i]').forEach(function(e){var v=x=='tr'?null:L[x][e.dataset.i];e.innerHTML=v!=null?v:orj[e.dataset.n]});paket(x);serit(x);try{localStorage.setItem('dil',x)}catch(e){}}
+var sec='tr';try{sec=localStorage.getItem('dil')||''}catch(e){}if(!sec){var n=(navigator.language||'tr').slice(0,2);sec=L[n]?n:'tr'}
+var sel=document.getElementById('lang');sel.value=sec;sel.onchange=function(){dil(sel.value)};dil(sec);
+document.querySelectorAll('.tabs').forEach(function(t){t.addEventListener('click',function(ev){var b=ev.target.closest('.tab');if(!b)return;t.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on');var p=document.getElementById(x.dataset.t);if(p)p.classList.remove('on')});b.classList.add('on');document.getElementById(b.dataset.t).classList.add('on')})});
+document.querySelectorAll('[data-d]').forEach(function(a){a.onclick=function(){document.getElementById(a.dataset.d).showModal()}});
+</script>
+</body>
+</html>
