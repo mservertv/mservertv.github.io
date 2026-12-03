@@ -162,6 +162,19 @@ section{padding:64px 0}
 .title{margin-bottom:34px}
 }
 .upd{margin-top:22px;padding-top:18px;border-top:1px dashed var(--line)}.upd h4{color:var(--gold);margin-bottom:6px}
+
+/* guide steps */
+.guide{padding:22px}
+.guide ol{list-style:none;padding:0;counter-reset:gs;color:var(--mut)}
+.guide li{counter-increment:gs;position:relative;margin:10px 0;padding:14px 16px 14px 58px;background:#0b0f19;border:1px solid var(--line);border-radius:14px;line-height:1.55}
+.guide li:before{content:counter(gs);position:absolute;left:14px;top:13px;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#000;font-weight:800;font-size:15px;display:grid;place-items:center}
+.guide b{color:var(--txt);background:rgba(229,184,75,.1);border:1px solid rgba(229,184,75,.25);border-radius:6px;padding:0 6px;white-space:nowrap}
+.guide i{display:block;margin-top:6px;font-size:13px;color:#7b8494}
+.upd{margin-top:26px;padding:18px;border:1px solid rgba(24,196,255,.35);background:rgba(24,196,255,.05);border-radius:16px;border-top-style:solid}
+.upd h4{color:var(--blue);font-size:17px;margin-bottom:4px}
+.upd li:before{background:var(--blue)}
+.upd b{background:rgba(24,196,255,.1);border-color:rgba(24,196,255,.3)}
+@media(max-width:820px){.guide{padding:14px}.guide li{padding:12px 12px 12px 50px;font-size:14.5px}.guide li:before{left:11px;top:11px;width:28px;height:28px;font-size:14px}.guide b{white-space:normal}}
 </style>
 </head>
 <body>
