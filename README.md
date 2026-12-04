@@ -6,11 +6,10 @@ Tek sayfalık tanıtım sitesi (TR / EN / DE / NL).
 - `index.html` – sitenin kendisi
 - `img/` – logo, uygulama ikonları ve içerik görselleri
 
-## GitHub Pages ile yayınlama
-1. GitHub'da yeni bir repo aç (ör. `mserver-site`).
-2. Bu klasördeki her şeyi (`index.html`, `img` klasörü, `README.md`) repoya yükle.
-3. Repo → **Settings → Pages** → Source: **Deploy from a branch**, Branch: **main** / **(root)** → Save.
-4. 1–2 dakika sonra site şu adreste açılır: `https://KULLANICIADIN.github.io/mserver-site/`
+## Yayın
+Canlı adres: **https://mservertv.github.io/**
+
+Repo: `mservertv/mservertv.github.io` (branch `main`). `main`e her push sonrası site 1–2 dakikada güncellenir.
 
 ## Güncelleme
 - Yeni APK çıktığında Dropbox linki değiştiyse `index.html` içindeki ilgili `dropbox.com` linkini değiştir.
