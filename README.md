@@ -1,4 +1,4 @@
-# MServer Player – Tanıtım Sitesi
+# MServer IPTV – Tanıtım Sitesi
 
 Tek sayfalık tanıtım sitesi (TR / EN / DE / NL).
 
