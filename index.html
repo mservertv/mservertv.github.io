@@ -345,7 +345,7 @@ var TR={buy:'💬 WhatsApp ile Satın Al',best:'EN ÇOK TERCİH',ask:'Fiyat Sor'
 var AY={tr:['1 Ay','3 Ay','6 Ay','12 Ay','24 Ay'],en:['1 Month','3 Months','6 Months','12 Months','24 Months'],de:['1 Monat','3 Monate','6 Monate','12 Monate','24 Monate'],nl:['1 maand','3 maanden','6 maanden','12 maanden','24 maanden']};
 var PB={tr:'₺ TL',eu:'€ EURO',fam:'₺ TL / € EURO'};var GRUP={tr:'',eu:' (Yurt dışı €)',fam:' (Yan Oda Paketi - 2 kod)'};
 function paket(dil){var d=dil=='tr'?TR:L[dil],ay=AY[dil],ayAd=['1','3','6','12','24'];
- ['tr','eu','fam'].forEach(function(g){var h='';ay.forEach(function(a,i){var best=i==3,f=g=='fam'?d.pfam:d.pf;
+ ['tr','eu','fam'].forEach(function(g){var h='';ay.forEach(function(a,i){if(g=='fam'&&i==0)return;var best=i==3,f=g=='fam'?d.pfam:d.pf;
   h+='<div class="card price'+(best?' best':'')+'">'+(best?'<span class="badge">'+d.best+'</span>':'')+'<h3>'+a+'</h3><div class="p"><small>'+PB[g]+'</small>'+d.ask+'</div><ul>'+f.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul><a class="btn '+(best?'gold':'ghost')+'" target="_blank" href="'+WA+encodeURIComponent(ayAd[i]+' aylık paket'+GRUP[g])+'">'+d.buy+'</a></div>'});
   document.getElementById('g-'+g).innerHTML=h})}
 function serit(dil){var k={tr:1,en:2,de:3,nl:4}[dil],h=ULKE.map(function(u){return'<span>'+u[0]+' '+u[k]+'</span>'}).join('');document.getElementById('strip').innerHTML=h+h}
